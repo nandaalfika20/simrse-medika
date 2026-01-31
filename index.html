@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPERMAJ - Sistem Rekam Medis Elektronik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================
+           THEME EMR - SOFT DARK BLUE
+           ========================= */
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b5998;
+            --primary-lighter: #6b7fa8;
+            --soft-blue: #dbeafe;
+            --soft-blue-2: #eff6ff;
+            --text: #1e293b;
+            --text-light: #475569;
+            --white: #ffffff;
+            --border: #cbd5e1;
+            --shadow: 0 4px 20px rgba(30, 58, 138, 0.12);
+            --navy: #0f172a;
+            --navy-2: #1e293b;
+            --accent: #2563eb;
+            --muted: #64748b;
+            --gradient-start: #1e3a8a;
+            --gradient-end: #3730a3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .login-box {
+            background: var(--white);
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-header h1 {
+            color: var(--primary);
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .login-header p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px 18px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .demo-accounts {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--soft-blue-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .demo-accounts h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .demo-accounts p {
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* Main App */
+        .app-container {
+            display: none;
+        }
+
+        .app-header {
+            background: var(--white);
+            padding: 22px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--navy), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        .user-details {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .user-role {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Navigation */
+        .nav-menu {
+            background: var(--white);
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: var(--soft-blue-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.2);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            color: var(--white);
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.2);
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            background: var(--soft-blue-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+            transform: translateX(-5px);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--soft-blue);
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: var(--navy);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Dashboard Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--soft-blue), #ffffff);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            opacity: 0.6;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        table thead {
+            background: linear-gradient(90deg, var(--navy), var(--navy-2));
+            color: var(--white);
+        }
+
+        table th,
+        table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        table th {
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        table tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        table tbody tr:hover {
+            background: rgba(219, 234, 254, 0.5);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            color: var(--white);
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.18);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(30, 58, 138, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-success {
+            background: #10B981;
+            color: var(--white);
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        .btn-warning {
+            background: #F59E0B;
+            color: var(--white);
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-warning:hover {
+            background: #D97706;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #EF4444;
+            color: var(--white);
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--muted);
+            color: var(--white);
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+            transform: translateY(-1px);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            background: var(--soft-blue-2);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-section h3 {
+            color: var(--navy);
+            margin-bottom: 18px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h4 {
+            color: var(--navy);
+            margin-bottom: 10px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .info-box p {
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--muted);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--soft-blue);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--muted);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--soft-blue-2);
+            color: var(--navy);
+        }
+
+        /* Charts Container */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: var(--soft-blue-2);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .chart-title {
+            font-size: 16px;
+            color: var(--navy);
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        /* Chart Styles */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+            height: 250px;
+            padding: 20px 10px;
+        }
+
+        .bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+            min-height: 20px;
+        }
+
+        .bar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .bar-label {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .pie-chart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .pie-visual {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .pie-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+        }
+
+        .legend-text {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .legend-value {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--navy);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn-group button {
+                width: 100%;
+            }
+
+            .bar-chart {
+                height: 200px;
+            }
+
+            .pie-chart {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🏥 SIMRS e-Medika</h1>
+                <p> </p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required>
+                </div>
+
+                <button type="submit" class="btn">🔐 Login</button>
+            </form>
+
+            <div class="demo-accounts">
+                <h3>👤 Demo Akun:</h3>
+                <p><strong>Dokter</strong> → dokter / dokter123</p>
+                <p><strong>PMIK</strong> → pmik / pmik123</p>
+                <p><strong>Admin</strong> → admin / admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appContainer" class="app-container">
+        <div class="container">
+            <!-- Header -->
+            <div class="app-header">
+                <div class="app-title">🏥 EMR System</div>
+                <div class="user-info">
+                    <div>
+                        <div class="user-name" id="displayUsername">Username</div>
+                        <div class="user-role" id="displayRole">Role</div>
+                    </div>
+                    <div class="user-avatar" id="userAvatar">D</div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-menu" id="mainNavMenu">
+                <!-- Navigation will be populated based on user role -->
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h2 class="section-title">Dashboard</h2>
+                    <p class="section-subtitle">Selamat datang di Sistem Rekam Medis Elektronik</p>
+                </div>
+
+                <div class="stats-grid" id="dashboardStats">
+                    <!-- Stats will be populated based on user role -->
+                </div>
+
+                <div class="section-header">
+                    <h3>📋 Aktivitas Terakhir</h3>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>No RM</th>
+                                <th>Nama Pasien</th>
+                                <th>Diagnosis</th>
+                            </tr>
+                        </thead>
+                        <tbody id="aktivitasTable">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    <div class="empty-state-icon">📭</div>
+                                    <div>Belum ada aktivitas</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Data Pasien Section -->
+            <div id="dataPasien" class="content-section">
+                <button class="back-btn" onclick="showSection('dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Data Pasien</h2>
+                    <p class="section-subtitle">Kelola data pasien rumah sakit</p>
+                </div>
+
+                <!-- Form Pencarian Pasien -->
+                <div class="form-section">
+                    <h3>🔍 Cari Pasien</h3>
+                    <div class="form-group">
+                        <label>Cari berdasarkan NIK, Nama, Tanggal Lahir, atau Jenis Kelamin</label>
+                        <input type="text" id="searchDataPasienInput" placeholder="Ketik untuk mencari pasien..." oninput="searchDataPasien()">
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="showAddPasienForm()">➕ Tambah Pasien Baru</button>
+
+                <div id="formPasien" style="display: none; margin-top: 20px;">
+                    <form id="pasienForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>No RM (Otomatis)</label>
+                                <input type="text" id="noRM" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Nama Lengkap *</label>
+                                <input type="text" id="namaPasien" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Tanggal Lahir *</label>
+                                <input type="date" id="tglLahir" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Jenis Kelamin *</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="jenisKelamin" value="Laki-laki" required> Laki-laki</label>
+                                    <label><input type="radio" name="jenisKelamin" value="Perempuan" required> Perempuan</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Alamat Lengkap *</label>
+                                <textarea id="alamat" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>No Telepon</label>
+                                <input type="tel" id="noTelepon">
+                            </div>
+                            <div class="form-group">
+                                <label>Golongan Darah</label>
+                                <select id="golDarah">
+                                    <option value="">Pilih...</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="AB">AB</option>
+                                    <option value="O">O</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn-primary">💾 Simpan Pasien</button>
+                            <button type="button" class="btn-secondary" onclick="hideAddPasienForm()">❌ Batal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="section-header" style="margin-top: 30px;">
+                    <h3>📋 Daftar Pasien</h3>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No RM</th>
+                                <th>Nama</th>
+                                <th>Tgl Lahir</th>
+                                <th>Umur</th>
+                                <th>JK</th>
+                                <th>Gol Darah</th>
+                                <th>No Telepon</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pasienTable">
+                            <tr>
+                                <td colspan="8" class="empty-state">
+                                    <div class="empty-state-icon">👤</div>
+                                    <div>Belum ada data pasien</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Rekam Medis Section -->
+            <div id="rekamMedis" class="content-section">
+                <button class="back-btn" onclick="showSection('dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Rekam Medis</h2>
+                    <p class="section-subtitle">Input rekam medis pasien</p>
+                </div>
+
+                <!-- Form Pencarian Pasien untuk Dokter -->
+                <div id="searchPasienSection" style="display: none;">
+                    <div class="form-section">
+                        <h3>🔍 Cari Pasien</h3>
+                        <div class="form-group">
+                            <label>Cari berdasarkan Nama, No RM, NIK, atau Tanggal Lahir</label>
+                            <input type="text" id="searchPasienInput" placeholder="Ketik untuk mencari..." oninput="searchPasien()">
+                        </div>
+                    </div>
+
+                    <div id="searchResults" style="display: none;">
+                        <div class="section-header">
+                            <h3>📋 Hasil Pencarian</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>No RM</th>
+                                        <th>Nama</th>
+                                        <th>Tgl Lahir</th>
+                                        <th>Umur</th>
+                                        <th>JK</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="searchResultsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Pencarian RM untuk Admin -->
+                <div id="searchRMSection" style="display: none;">
+                    <div class="form-section">
+                        <h3>🔍 Cari Rekam Medis</h3>
+                        <div class="form-group">
+                            <label>Cari berdasarkan Nama Pasien, No RM, NIK, Tanggal Lahir, atau Diagnosis</label>
+                            <input type="text" id="searchRMInput" placeholder="Ketik untuk mencari rekam medis..." oninput="searchRekamMedis()">
+                        </div>
+                    </div>
+
+                    <div id="searchRMResults" style="display: none;">
+                        <div class="section-header">
+                            <h3>📋 Hasil Pencarian Rekam Medis</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>No RM</th>
+                                        <th>Nama Pasien</th>
+                                        <th>Keluhan</th>
+                                        <th>Diagnosis</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="searchRMResultsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol untuk Admin/PMIK -->
+                <button id="btnInputRMBaru" class="btn-primary" onclick="showAddRMForm()" style="display: none;">➕ Input Rekam Medis Baru</button>
+
+                <div id="formRM" style="display: none; margin-top: 20px;">
+                    <form id="rmForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Pilih Pasien *</label>
+                                <select id="rmPasien" required onchange="loadPasienInfo()">
+                                    <option value="">Pilih pasien...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tanggal Kunjungan *</label>
+                                <input type="datetime-local" id="tglKunjungan" required>
+                            </div>
+                        </div>
+
+                        <div id="infoPasien" class="info-box" style="display: none;">
+                            <h4>ℹ️ Informasi Pasien</h4>
+                            <div id="infoPasienContent"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Keluhan Utama *</label>
+                            <textarea id="keluhan" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Anamnesis *</label>
+                            <textarea id="anamnesis" required></textarea>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>🩺 Pemeriksaan Fisik & Tanda Vital</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Tekanan Darah</label>
+                                    <input type="text" id="tekananDarah" placeholder="120/80">
+                                </div>
+                                <div class="form-group">
+                                    <label>Suhu Tubuh</label>
+                                    <input type="text" id="suhu" placeholder="36.5">
+                                </div>
+                                <div class="form-group">
+                                    <label>Nadi</label>
+                                    <input type="text" id="nadi" placeholder="80">
+                                </div>
+                                <div class="form-group">
+                                    <label>Pernapasan</label>
+                                    <input type="text" id="pernapasan" placeholder="20">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Pemeriksaan Fisik Lainnya</label>
+                                <textarea id="pemeriksaanFisik"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Diagnosis *</label>
+                            <textarea id="diagnosis" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tindakan/Terapi *</label>
+                            <textarea id="tindakan" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Resep Obat</label>
+                            <textarea id="resepObat"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Catatan Tambahan</label>
+                            <textarea id="catatan"></textarea>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn-primary">💾 Simpan Rekam Medis</button>
+                            <button type="button" class="btn-secondary" onclick="resetRMForm()">🔄 Reset Form</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="section-header" style="margin-top: 30px;">
+                    <h3>📋 Daftar Rekam Medis Saya</h3>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>No RM</th>
+                                <th>Nama Pasien</th>
+                                <th>Keluhan</th>
+                                <th>Diagnosis</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rmTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    <div class="empty-state-icon">📝</div>
+                                    <div>Belum ada data rekam medis</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Resume Pasien Section -->
+            <div id="resumePasien" class="content-section">
+                <button class="back-btn" onclick="showSection('dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Resume Pasien</h2>
+                    <p class="section-subtitle">Resume riwayat kunjungan dan rekam medis pasien</p>
+                </div>
+
+                <div class="form-section">
+                    <h3>🔍 Pilih Pasien</h3>
+                    <div class="form-group">
+                        <label>Pilih Pasien untuk Melihat Resume</label>
+                        <select id="resumePasien" onchange="loadResumePasien()">
+                            <option value="">Pilih pasien...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="resumeContent" style="display: none;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>📊 Statistik Kunjungan</h3>
+                            <div style="margin-top: 15px;">
+                                <p><strong>Total Kunjungan</strong></p>
+                                <div class="stat-number" id="resumeTotalKunjungan">0</div>
+                                <p style="margin-top: 10px;"><strong>Kunjungan Terakhir</strong></p>
+                                <div style="font-size: 1.2em;" id="resumeKunjunganTerakhir">-</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <h3>👤 Informasi Pasien</h3>
+                            <div id="resumeInfoPasien" style="margin-top: 15px; font-size: 0.9em;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <h3>📝 Riwayat Rekam Medis</h3>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Keluhan</th>
+                                    <th>Diagnosis</th>
+                                    <th>Tindakan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resumeRMTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Laporan Section -->
+            <div id="laporan" class="content-section">
+                <button class="back-btn" onclick="showSection('dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Laporan Pelayanan</h2>
+                    <p class="section-subtitle">Statistik dan laporan sistem rekam medis</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Pasien</h3>
+                        <div class="stat-number" id="laporanTotalPasien">0</div>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pasien Laki-laki</h3>
+                        <div class="stat-number" id="laporanPasienL">0</div>
+                        <div class="stat-icon">👨</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Pasien Perempuan</h3>
+                        <div class="stat-number" id="laporanPasienP">0</div>
+                        <div class="stat-icon">👩</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total RM</h3>
+                        <div class="stat-number" id="laporanTotalRM">0</div>
+                        <div class="stat-icon">📝</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>RM Bulan Ini</h3>
+                        <div class="stat-number" id="laporanRMBulanIni">0</div>
+                        <div class="stat-icon">📅</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>RM Hari Ini</h3>
+                        <div class="stat-number" id="laporanRMHariIni">0</div>
+                        <div class="stat-icon">🗓️</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3 class="chart-title">📊 Distribusi Pasien Berdasarkan Jenis Kelamin</h3>
+                        <div id="chartJenisKelamin"></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 class="chart-title">📈 Kunjungan 6 Bulan Terakhir</h3>
+                        <div id="chartKunjunganBulanan"></div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h3>🏥 Top 10 Diagnosis Terbanyak</h3>
+                </div>
+
+                <div class="chart-container">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ranking</th>
+                                    <th>Diagnosis</th>
+                                    <th>Jumlah Kasus</th>
+                                    <th>Persentase</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topDiagnosisTable">
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        <div class="empty-state-icon">📊</div>
+                                        <div>Belum ada data</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Log Akses Section -->
+            <div id="logAkses" class="content-section">
+                <button class="back-btn" onclick="showSection('dashboard')">
+                    ← Kembali ke Dashboard
+                </button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Log Akses Sistem</h2>
+                    <p class="section-subtitle">Riwayat aktivitas pengguna sistem</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Akses Hari Ini</h3>
+                        <div class="stat-number" id="logAksesHariIni">0</div>
+                        <div class="stat-icon">📊</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Login Terakhir</h3>
+                        <div class="stat-number" style="font-size: 18px;" id="logLoginTerakhir">-</div>
+                        <div class="stat-icon">🕐</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Pengguna Aktif</h3>
+                        <div class="stat-number" id="logTotalUser">3</div>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h3>📋 Riwayat Aktivitas</h3>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Pengguna</th>
+                                <th>Role</th>
+                                <th>Aktivitas</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logAksesTable">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    <div class="empty-state-icon">📭</div>
+                                    <div>Belum ada log aktivitas</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail RM -->
+    <div id="modalDetailRM" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">📋 Detail Rekam Medis</h3>
+                <button class="close-btn" onclick="closeModal('modalDetailRM')">✕</button>
+            </div>
+            <div id="detailRMContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal Follow-up -->
+    <div id="modalFollowup" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">✏️ Tambah Follow-up / Update Rekam Medis</h3>
+                <button class="close-btn" onclick="closeModal('modalFollowup')">✕</button>
+            </div>
+            <div class="info-box">
+                <p>ℹ️ Anda dapat menambahkan diagnosis dan tindakan follow-up untuk kunjungan ini</p>
+            </div>
+            <form id="followupForm">
+                <input type="hidden" id="followupRMId">
+                <div class="form-group">
+                    <label>Diagnosis Follow-up *</label>
+                    <textarea id="followupDiagnosis" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tindakan/Terapi Follow-up *</label>
+                    <textarea id="followupTindakan" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Catatan Tambahan</label>
+                    <textarea id="followupCatatan"></textarea>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-primary">💾 Simpan Update</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('modalFollowup')">❌ Batal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let currentUser = null;
+        let dataPasien = [];
+        let dataRM = [];
+        let logAkses = [];
+
+        // Demo Users
+        const users = {
+            'dokter': { password: 'dokter123', role: 'Dokter', name: 'Dr. Ahmad' },
+            'pmik': { password: 'pmik123', role: 'PMIK', name: 'Sarah PMIK' },
+            'admin': { password: 'admin123', role: 'Admin', name: 'Admin Sistem' }
+        };
+
+        // Add Log function
+        function addLog(aktivitas, keterangan) {
+            const log = {
+                waktu: new Date().toISOString(),
+                pengguna: currentUser.name,
+                role: currentUser.role,
+                aktivitas: aktivitas,
+                keterangan: keterangan
+            };
+            logAkses.push(log);
+            saveData();
+        }
+
+        // Role-based access control - UPDATED: PMIK tidak punya akses Rekam Medis, semua role bisa akses Resume
+        const rolePermissions = {
+            'Dokter': {
+                menu: ['dashboard', 'rekamMedis'],
+                canViewAllRM: false,
+                canEditPasien: false,
+                canViewLaporan: false,
+                canViewLog: false
+            },
+            'PMIK': {
+                menu: ['dashboard', 'dataPasien', 'laporan', 'logAkses'],
+                canViewAllRM: true,
+                canEditPasien: true,
+                canViewLaporan: true,
+                canViewLog: true
+            },
+            'Admin': {
+                menu: ['dashboard', 'dataPasien', 'laporan', 'logAkses'],
+                canViewAllRM: true,
+                canEditPasien: false,
+                canViewLaporan: true,
+                canViewLog: true
+            }
+        };
+
+        // Load data from localStorage
+        function loadData() {
+            const savedPasien = localStorage.getItem('dataPasien');
+            const savedRM = localStorage.getItem('dataRM');
+            const savedLog = localStorage.getItem('logAkses');
+            
+            if (savedPasien) dataPasien = JSON.parse(savedPasien);
+            if (savedRM) dataRM = JSON.parse(savedRM);
+            if (savedLog) logAkses = JSON.parse(savedLog);
+            
+            // Load demo data jika belum ada
+            if (dataPasien.length === 0 && dataRM.length === 0) {
+                loadDemoData();
+            }
+        }
+
+        // Load demo data untuk demonstrasi laporan
+        function loadDemoData() {
+            // Demo pasien
+            dataPasien = [
+                {noRM: 'RM20240001', nama: 'Budi Santoso', tglLahir: '1990-05-15', jenisKelamin: 'Laki-laki', alamat: 'Jl. Merdeka No. 123', noTelepon: '081234567890', golDarah: 'A'},
+                {noRM: 'RM20240002', nama: 'Siti Nurhaliza', tglLahir: '1985-08-20', jenisKelamin: 'Perempuan', alamat: 'Jl. Sudirman No. 456', noTelepon: '081234567891', golDarah: 'B'},
+                {noRM: 'RM20240003', nama: 'Ahmad Dahlan', tglLahir: '1992-12-10', jenisKelamin: 'Laki-laki', alamat: 'Jl. Gatot Subroto No. 789', noTelepon: '081234567892', golDarah: 'O'},
+                {noRM: 'RM20240004', nama: 'Dewi Lestari', tglLahir: '1988-03-25', jenisKelamin: 'Perempuan', alamat: 'Jl. Diponegoro No. 321', noTelepon: '081234567893', golDarah: 'AB'},
+                {noRM: 'RM20240005', nama: 'Rudi Hermawan', tglLahir: '1995-07-18', jenisKelamin: 'Laki-laki', alamat: 'Jl. Ahmad Yani No. 654', noTelepon: '081234567894', golDarah: 'A'},
+                {noRM: 'RM20240006', nama: 'Linda Wijaya', tglLahir: '1991-11-30', jenisKelamin: 'Perempuan', alamat: 'Jl. Veteran No. 987', noTelepon: '081234567895', golDarah: 'B'},
+                {noRM: 'RM20240007', nama: 'Agus Setiawan', tglLahir: '1987-09-05', jenisKelamin: 'Laki-laki', alamat: 'Jl. Pahlawan No. 111', noTelepon: '081234567896', golDarah: 'O'},
+                {noRM: 'RM20240008', nama: 'Rina Kusuma', tglLahir: '1993-04-14', jenisKelamin: 'Perempuan', alamat: 'Jl. Kemerdekaan No. 222', noTelepon: '081234567897', golDarah: 'A'},
+            ];
+
+            // Demo rekam medis dengan berbagai diagnosis
+            const diagnosisList = [
+                'Hipertensi', 'Diabetes Mellitus', 'ISPA', 'Gastritis', 'Demam Tifoid',
+                'Dyspepsia', 'Vertigo', 'Migrain', 'Asma', 'Dermatitis'
+            ];
+
+            const now = new Date();
+            for (let i = 0; i < 45; i++) {
+                const randomPasien = dataPasien[Math.floor(Math.random() * dataPasien.length)];
+                const randomDiagnosis = diagnosisList[Math.floor(Math.random() * diagnosisList.length)];
+                const daysAgo = Math.floor(Math.random() * 180); // 6 bulan data
+                const visitDate = new Date(now.getTime() - (daysAgo * 24 * 60 * 60 * 1000));
+                
+                dataRM.push({
+                    id: 'RM' + (Date.now() + i),
+                    noRM: randomPasien.noRM,
+                    tglKunjungan: visitDate.toISOString(),
+                    keluhan: 'Keluhan ' + randomDiagnosis,
+                    anamnesis: 'Anamnesis pasien dengan ' + randomDiagnosis,
+                    tekananDarah: '120/80',
+                    suhu: '36.5',
+                    nadi: '80',
+                    pernapasan: '20',
+                    pemeriksaanFisik: 'Normal',
+                    diagnosis: randomDiagnosis,
+                    tindakan: 'Terapi untuk ' + randomDiagnosis,
+                    resepObat: 'Obat untuk ' + randomDiagnosis,
+                    catatan: 'Catatan tambahan',
+                    petugas: 'Dr. Ahmad',
+                    petugasUsername: 'dokter',
+                    followups: []
+                });
+            }
+
+            saveData();
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('dataPasien', JSON.stringify(dataPasien));
+            localStorage.setItem('dataRM', JSON.stringify(dataRM));
+            localStorage.setItem('logAkses', JSON.stringify(logAkses));
+        }
+
+        // Initialize navigation based on role
+        function initializeNavigation() {
+            const navMenu = document.getElementById('mainNavMenu');
+            const permissions = rolePermissions[currentUser.role];
+            
+            const menuItems = {
+                'dashboard': { icon: '📊', text: 'Dashboard', onclick: "showSection('dashboard')" },
+                'dataPasien': { icon: '👥', text: 'Data Pasien', onclick: "showSection('dataPasien')" },
+                'rekamMedis': { icon: '📝', text: 'Rekam Medis', onclick: "showSection('rekamMedis')" },
+                'resumePasien': { icon: '📋', text: 'Resume Pasien', onclick: "showSection('resumePasien')" },
+                'laporan': { icon: '📈', text: 'Laporan', onclick: "showSection('laporan')" },
+                'logAkses': { icon: '🔐', text: 'Log Akses', onclick: "showSection('logAkses')" }
+            };
+            
+            navMenu.innerHTML = '';
+            
+            permissions.menu.forEach(menuKey => {
+                const menu = menuItems[menuKey];
+                const btn = document.createElement('button');
+                btn.className = 'nav-btn';
+                if (menuKey === 'dashboard') btn.classList.add('active');
+                btn.innerHTML = `${menu.icon} ${menu.text}`;
+                btn.setAttribute('onclick', menu.onclick);
+                navMenu.appendChild(btn);
+            });
+            
+            // Add logout button
+            const logoutBtn = document.createElement('button');
+            logoutBtn.className = 'nav-btn';
+            logoutBtn.innerHTML = '🚪 Logout';
+            logoutBtn.setAttribute('onclick', 'logout()');
+            navMenu.appendChild(logoutBtn);
+        }
+
+        // Initialize dashboard based on role
+        function initializeDashboard() {
+            const statsContainer = document.getElementById('dashboardStats');
+            const permissions = rolePermissions[currentUser.role];
+            
+            if (currentUser.role === 'Dokter') {
+                // Dokter only sees their own stats
+                statsContainer.innerHTML = `
+                    <div class="stat-card">
+                        <h3>Rekam Medis Saya</h3>
+                        <div class="stat-number" id="totalRMDokter">0</div>
+                        <div class="stat-icon">📝</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Input Hari Ini</h3>
+                        <div class="stat-number" id="rmDokterHariIni">0</div>
+                        <div class="stat-icon">🗓️</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Input Bulan Ini</h3>
+                        <div class="stat-number" id="rmDokterBulanIni">0</div>
+                        <div class="stat-icon">📅</div>
+                    </div>
+                `;
+            } else {
+                // Admin and PMIK see all stats
+                statsContainer.innerHTML = `
+                    <div class="stat-card">
+                        <h3>Total Pasien</h3>
+                        <div class="stat-number" id="totalPasien">0</div>
+                        <div class="stat-icon">👥</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Rekam Medis</h3>
+                        <div class="stat-number" id="totalRM">0</div>
+                        <div class="stat-icon">📝</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Kunjungan Hari Ini</h3>
+                        <div class="stat-number" id="kunjunganHariIni">0</div>
+                        <div class="stat-icon">📅</div>
+                    </div>
+                `;
+            }
+        }
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (users[username] && users[username].password === password) {
+                currentUser = {
+                    username: username,
+                    role: users[username].role,
+                    name: users[username].name
+                };
+                
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('appContainer').style.display = 'block';
+                
+                document.getElementById('displayUsername').textContent = currentUser.name;
+                document.getElementById('displayRole').textContent = currentUser.role;
+                document.getElementById('userAvatar').textContent = currentUser.name[0];
+                
+                loadData();
+                addLog('Login', 'User berhasil login ke sistem');
+                initializeNavigation();
+                initializeDashboard();
+                updateDashboard();
+                loadPasienOptions();
+            } else {
+                alert('Username atau password salah!');
+            }
+        });
+
+        // Logout
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                currentUser = null;
+                document.getElementById('appContainer').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('loginForm').reset();
+                showSection('dashboard');
+            }
+        }
+
+        // Show Section with permission check
+        function showSection(sectionId) {
+            const permissions = rolePermissions[currentUser.role];
+            
+            // Check if user has permission to access this section
+            if (!permissions.menu.includes(sectionId)) {
+                alert('Anda tidak memiliki akses ke menu ini!');
+                return;
+            }
+            
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to corresponding nav button
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+            
+            // Add log
+            if (sectionId !== 'dashboard') {
+                addLog('Akses Menu', `Mengakses menu ${sectionId}`);
+            }
+            
+            // Load section specific data
+            if (sectionId === 'laporan' && permissions.canViewLaporan) {
+                updateLaporan();
+            } else if (sectionId === 'rekamMedis') {
+                loadRMTable();
+            } else if (sectionId === 'logAkses' && permissions.canViewLog) {
+                loadLogAkses();
+            }
+        }
+
+        // Generate No RM
+        function generateNoRM() {
+            const year = new Date().getFullYear();
+            const count = dataPasien.length + 1;
+            return `RM${year}${String(count).padStart(4, '0')}`;
+        }
+
+        // Calculate Age
+        function calculateAge(birthDate) {
+            const today = new Date();
+            const birth = new Date(birthDate);
+            let age = today.getFullYear() - birth.getFullYear();
+            const monthDiff = today.getMonth() - birth.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
+
+        // Show Add Pasien Form
+        function showAddPasienForm() {
+            const permissions = rolePermissions[currentUser.role];
+            
+            if (!permissions.canEditPasien) {
+                alert('Anda tidak memiliki akses untuk menambah data pasien!');
+                return;
+            }
+            
+            document.getElementById('formPasien').style.display = 'block';
+            document.getElementById('noRM').value = generateNoRM();
+        }
+
+        // Hide Add Pasien Form
+        function hideAddPasienForm() {
+            document.getElementById('formPasien').style.display = 'none';
+            document.getElementById('pasienForm').reset();
+        }
+
+        // Add/Edit Pasien
+        document.getElementById('pasienForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const pasien = {
+                noRM: document.getElementById('noRM').value,
+                nama: document.getElementById('namaPasien').value,
+                tglLahir: document.getElementById('tglLahir').value,
+                jenisKelamin: document.querySelector('input[name="jenisKelamin"]:checked').value,
+                alamat: document.getElementById('alamat').value,
+                noTelepon: document.getElementById('noTelepon').value,
+                golDarah: document.getElementById('golDarah').value
+            };
+            
+            dataPasien.push(pasien);
+            addLog('Tambah Pasien', `Menambahkan pasien baru: ${pasien.nama} (${pasien.noRM})`);
+            saveData();
+            
+            alert('Data pasien berhasil disimpan!');
+            hideAddPasienForm();
+            loadPasienTable();
+            loadPasienOptions();
+            updateDashboard();
+        });
+
+        // Load Pasien Table
+        function loadPasienTable() {
+            const tbody = document.getElementById('pasienTable');
+            const permissions = rolePermissions[currentUser.role];
+            
+            if (dataPasien.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            <div class="empty-state-icon">👤</div>
+                            <div>Belum ada data pasien</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = dataPasien.map(p => `
+                <tr>
+                    <td>${p.noRM}</td>
+                    <td>${p.nama}</td>
+                    <td>${new Date(p.tglLahir).toLocaleDateString('id-ID')}</td>
+                    <td>${calculateAge(p.tglLahir)} tahun</td>
+                    <td>${p.jenisKelamin}</td>
+                    <td>${p.golDarah || '-'}</td>
+                    <td>${p.noTelepon || '-'}</td>
+                    <td>
+                        <button class="btn-success" onclick="lihatResumePasien('${p.noRM}')">📋 Lihat Resume</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Search Data Pasien function
+        function searchDataPasien() {
+            const searchTerm = document.getElementById('searchDataPasienInput').value.toLowerCase().trim();
+            const tbody = document.getElementById('pasienTable');
+            const permissions = rolePermissions[currentUser.role];
+            
+            if (searchTerm.length === 0) {
+                // Tampilkan semua data jika pencarian kosong
+                loadPasienTable();
+                return;
+            }
+            
+            // Filter pasien berdasarkan NIK, nama, tanggal lahir, atau jenis kelamin
+            const filteredPasien = dataPasien.filter(p => {
+                const nama = p.nama.toLowerCase();
+                const noRM = p.noRM.toLowerCase();
+                const tglLahir = new Date(p.tglLahir).toLocaleDateString('id-ID');
+                const nik = (p.nik || '').toLowerCase();
+                const jenisKelamin = p.jenisKelamin.toLowerCase();
+                
+                return nama.includes(searchTerm) || 
+                       noRM.includes(searchTerm) || 
+                       tglLahir.includes(searchTerm) ||
+                       nik.includes(searchTerm) ||
+                       jenisKelamin.includes(searchTerm);
+            });
+            
+            if (filteredPasien.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            <div class="empty-state-icon">🔍</div>
+                            <div>Tidak ada pasien yang ditemukan</div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = filteredPasien.map(p => `
+                    <tr>
+                        <td>${p.noRM}</td>
+                        <td>${p.nama}</td>
+                        <td>${new Date(p.tglLahir).toLocaleDateString('id-ID')}</td>
+                        <td>${calculateAge(p.tglLahir)} tahun</td>
+                        <td>${p.jenisKelamin}</td>
+                        <td>${p.golDarah || '-'}</td>
+                        <td>${p.noTelepon || '-'}</td>
+                        <td>
+                            <button class="btn-success" onclick="lihatResumePasien('${p.noRM}')">📋 Lihat Resume</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Delete Pasien
+        function deletePasien(noRM) {
+            const permissions = rolePermissions[currentUser.role];
+            
+            if (!permissions.canEditPasien) {
+                alert('Anda tidak memiliki akses untuk menghapus data pasien!');
+                return;
+            }
+            
+            if (confirm('Apakah Anda yakin ingin menghapus data pasien ini?')) {
+                dataPasien = dataPasien.filter(p => p.noRM !== noRM);
+                saveData();
+                loadPasienTable();
+                updateDashboard();
+            }
+        }
+
+        // Lihat Resume Pasien dari tombol di tabel
+        function lihatResumePasien(noRM) {
+            const pasien = dataPasien.find(p => p.noRM === noRM);
+            const rmPasien = dataRM.filter(r => r.noRM === noRM);
+            
+            let resumeHTML = `
+                <div class="info-box">
+                    <h4>👤 Informasi Pasien</h4>
+                    <p><strong>No RM:</strong> ${pasien.noRM}</p>
+                    <p><strong>Nama Lengkap:</strong> ${pasien.nama}</p>
+                    <p><strong>Tanggal Lahir:</strong> ${new Date(pasien.tglLahir).toLocaleDateString('id-ID')}</p>
+                    <p><strong>Umur:</strong> ${calculateAge(pasien.tglLahir)} tahun</p>
+                    <p><strong>Jenis Kelamin:</strong> ${pasien.jenisKelamin}</p>
+                    <p><strong>Golongan Darah:</strong> ${pasien.golDarah || '-'}</p>
+                    <p><strong>Alamat:</strong> ${pasien.alamat}</p>
+                    <p><strong>No Telepon:</strong> ${pasien.noTelepon || '-'}</p>
+                </div>
+                
+                <div class="stats-grid" style="margin-top: 20px;">
+                    <div class="stat-card">
+                        <h3>📊 Total Kunjungan</h3>
+                        <div class="stat-number">${rmPasien.length}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>📅 Kunjungan Terakhir</h3>
+                        <div style="font-size: 1.2em; font-weight: 600; color: var(--navy); margin-top: 10px;">
+                            ${rmPasien.length > 0 ? new Date(rmPasien[rmPasien.length - 1].tglKunjungan).toLocaleDateString('id-ID') : '-'}
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 style="margin-top: 25px; margin-bottom: 15px; color: var(--navy);">📝 Riwayat Rekam Medis</h4>
+            `;
+            
+            if (rmPasien.length === 0) {
+                resumeHTML += `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <div>Belum ada riwayat rekam medis untuk pasien ini</div>
+                    </div>
+                `;
+            } else {
+                resumeHTML += `
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Keluhan</th>
+                                    <th>Diagnosis</th>
+                                    <th>Tindakan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rmPasien.map(rm => `
+                                    <tr>
+                                        <td>${new Date(rm.tglKunjungan).toLocaleString('id-ID')}</td>
+                                        <td>${rm.keluhan}</td>
+                                        <td>${rm.diagnosis}</td>
+                                        <td>${rm.tindakan}</td>
+                                        <td>
+                                            <button class="btn-success" onclick="viewDetailRM('${rm.id}')">👁️ Detail</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('detailRMContent').innerHTML = resumeHTML;
+            document.getElementById('modalDetailRM').querySelector('.modal-title').textContent = '📋 Resume Pasien - ' + pasien.nama;
+            document.getElementById('modalDetailRM').classList.add('active');
+        }
+
+        // Load Pasien Options for Select
+        function loadPasienOptions() {
+            const selects = ['rmPasien'];
+            
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (!select) return;
+                
+                select.innerHTML = '<option value="">Pilih pasien...</option>';
+                
+                dataPasien.forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = p.noRM;
+                    option.textContent = `${p.noRM} - ${p.nama}`;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // Show Add RM Form
+        function showAddRMForm() {
+            if (dataPasien.length === 0) {
+                alert('Belum ada data pasien! Silakan tambah data pasien terlebih dahulu.');
+                return;
+            }
+            
+            document.getElementById('formRM').style.display = 'block';
+            
+            // Set default tanggal kunjungan
+            const now = new Date();
+            const datetime = now.toISOString().slice(0, 16);
+            document.getElementById('tglKunjungan').value = datetime;
+        }
+
+        // Reset RM Form
+        function resetRMForm() {
+            document.getElementById('rmForm').reset();
+            document.getElementById('infoPasien').style.display = 'none';
+            const now = new Date();
+            const datetime = now.toISOString().slice(0, 16);
+            document.getElementById('tglKunjungan').value = datetime;
+        }
+
+        // Load Pasien Info
+        function loadPasienInfo() {
+            const noRM = document.getElementById('rmPasien').value;
+            const infoPasien = document.getElementById('infoPasien');
+            const infoPasienContent = document.getElementById('infoPasienContent');
+            
+            if (!noRM) {
+                infoPasien.style.display = 'none';
+                return;
+            }
+            
+            const pasien = dataPasien.find(p => p.noRM === noRM);
+            if (pasien) {
+                infoPasienContent.innerHTML = `
+                    <p><strong>No RM:</strong> ${pasien.noRM}</p>
+                    <p><strong>Nama:</strong> ${pasien.nama}</p>
+                    <p><strong>Umur:</strong> ${calculateAge(pasien.tglLahir)} tahun</p>
+                    <p><strong>Jenis Kelamin:</strong> ${pasien.jenisKelamin}</p>
+                    <p><strong>Golongan Darah:</strong> ${pasien.golDarah || '-'}</p>
+                `;
+                infoPasien.style.display = 'block';
+            }
+        }
+
+        // Add Rekam Medis
+        document.getElementById('rmForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const rm = {
+                id: 'RM' + Date.now(),
+                noRM: document.getElementById('rmPasien').value,
+                tglKunjungan: document.getElementById('tglKunjungan').value,
+                keluhan: document.getElementById('keluhan').value,
+                anamnesis: document.getElementById('anamnesis').value,
+                tekananDarah: document.getElementById('tekananDarah').value,
+                suhu: document.getElementById('suhu').value,
+                nadi: document.getElementById('nadi').value,
+                pernapasan: document.getElementById('pernapasan').value,
+                pemeriksaanFisik: document.getElementById('pemeriksaanFisik').value,
+                diagnosis: document.getElementById('diagnosis').value,
+                tindakan: document.getElementById('tindakan').value,
+                resepObat: document.getElementById('resepObat').value,
+                catatan: document.getElementById('catatan').value,
+                petugas: currentUser.name,
+                petugasUsername: currentUser.username,
+                followups: []
+            };
+            
+            const pasien = dataPasien.find(p => p.noRM === rm.noRM);
+            dataRM.push(rm);
+            addLog('Input RM', `Input rekam medis untuk pasien: ${pasien.nama} - Diagnosis: ${rm.diagnosis}`);
+            saveData();
+            
+            alert('Rekam medis berhasil disimpan!');
+            resetRMForm();
+            loadRMTable();
+            updateDashboard();
+        });
+
+        // Load RM Table based on role
+        function loadRMTable() {
+            const tbody = document.getElementById('rmTable');
+            const permissions = rolePermissions[currentUser.role];
+            
+            // Tampilkan/sembunyikan elemen berdasarkan role
+            if (currentUser.role === 'Dokter') {
+                document.getElementById('searchPasienSection').style.display = 'block';
+                document.getElementById('btnInputRMBaru').style.display = 'none';
+                document.getElementById('searchRMSection').style.display = 'none';
+            } else if (currentUser.role === 'Admin') {
+                // Admin hanya bisa search, tidak bisa input
+                document.getElementById('searchPasienSection').style.display = 'none';
+                document.getElementById('btnInputRMBaru').style.display = 'none';
+                document.getElementById('searchRMSection').style.display = 'block';
+                document.getElementById('formRM').style.display = 'none';
+            } else {
+                // PMIK tidak ada akses rekam medis
+                document.getElementById('searchPasienSection').style.display = 'none';
+                document.getElementById('btnInputRMBaru').style.display = 'none';
+                document.getElementById('searchRMSection').style.display = 'none';
+            }
+            
+            // Filter RM based on role
+            let filteredRM = dataRM;
+            if (!permissions.canViewAllRM) {
+                // Dokter only sees their own records
+                filteredRM = dataRM.filter(rm => rm.petugasUsername === currentUser.username);
+            }
+            
+            if (filteredRM.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <div class="empty-state-icon">📝</div>
+                            <div>Belum ada data rekam medis</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = filteredRM.map(rm => {
+                const pasien = dataPasien.find(p => p.noRM === rm.noRM);
+                return `
+                    <tr>
+                        <td>${new Date(rm.tglKunjungan).toLocaleString('id-ID')}</td>
+                        <td>${rm.noRM}</td>
+                        <td>${pasien ? pasien.nama : '-'}</td>
+                        <td>${rm.keluhan}</td>
+                        <td>${rm.diagnosis}</td>
+                        <td>
+                            <button class="btn-success" onclick="viewDetailRM('${rm.id}')">👁️ Detail</button>
+                            ${rm.petugasUsername === currentUser.username ? `
+                                <button class="btn-warning" onclick="addFollowup('${rm.id}')">✏️ Follow-up</button>
+                            ` : ''}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Search Pasien function
+        function searchPasien() {
+            const searchTerm = document.getElementById('searchPasienInput').value.toLowerCase().trim();
+            const searchResults = document.getElementById('searchResults');
+            const searchResultsTable = document.getElementById('searchResultsTable');
+            
+            if (searchTerm.length === 0) {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            // Filter pasien berdasarkan nama, no RM, atau tanggal lahir
+            const filteredPasien = dataPasien.filter(p => {
+                const nama = p.nama.toLowerCase();
+                const noRM = p.noRM.toLowerCase();
+                const tglLahir = new Date(p.tglLahir).toLocaleDateString('id-ID');
+                const nik = (p.nik || '').toLowerCase();
+                
+                return nama.includes(searchTerm) || 
+                       noRM.includes(searchTerm) || 
+                       tglLahir.includes(searchTerm) ||
+                       nik.includes(searchTerm);
+            });
+            
+            if (filteredPasien.length === 0) {
+                searchResultsTable.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <div class="empty-state-icon">🔍</div>
+                            <div>Tidak ada pasien yang ditemukan</div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                searchResultsTable.innerHTML = filteredPasien.map(p => `
+                    <tr>
+                        <td>${p.noRM}</td>
+                        <td>${p.nama}</td>
+                        <td>${new Date(p.tglLahir).toLocaleDateString('id-ID')}</td>
+                        <td>${calculateAge(p.tglLahir)} tahun</td>
+                        <td>${p.jenisKelamin}</td>
+                        <td>
+                            <button class="btn-primary" onclick="pilihPasienUntukRM('${p.noRM}')">✅ Pilih & Input RM</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            
+            searchResults.style.display = 'block';
+        }
+
+        // Pilih pasien untuk input RM
+        function pilihPasienUntukRM(noRM) {
+            // Set pasien yang dipilih
+            document.getElementById('rmPasien').value = noRM;
+            
+            // Load info pasien
+            loadPasienInfo();
+            
+            // Tampilkan form RM
+            document.getElementById('formRM').style.display = 'block';
+            
+            // Set default tanggal kunjungan
+            const now = new Date();
+            const datetime = now.toISOString().slice(0, 16);
+            document.getElementById('tglKunjungan').value = datetime;
+            
+            // Scroll ke form
+            document.getElementById('formRM').scrollIntoView({ behavior: 'smooth' });
+            
+            // Sembunyikan hasil pencarian
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('searchPasienInput').value = '';
+        }
+
+        // Search Rekam Medis function untuk Admin
+        function searchRekamMedis() {
+            const searchTerm = document.getElementById('searchRMInput').value.toLowerCase().trim();
+            const searchRMResults = document.getElementById('searchRMResults');
+            const searchRMResultsTable = document.getElementById('searchRMResultsTable');
+            
+            if (searchTerm.length === 0) {
+                searchRMResults.style.display = 'none';
+                return;
+            }
+            
+            // Filter rekam medis berdasarkan nama pasien, no RM, NIK, tanggal lahir, atau diagnosis
+            const filteredRM = dataRM.filter(rm => {
+                const pasien = dataPasien.find(p => p.noRM === rm.noRM);
+                if (!pasien) return false;
+                
+                const nama = pasien.nama.toLowerCase();
+                const noRM = rm.noRM.toLowerCase();
+                const tglLahir = new Date(pasien.tglLahir).toLocaleDateString('id-ID');
+                const nik = (pasien.nik || '').toLowerCase();
+                const diagnosis = rm.diagnosis.toLowerCase();
+                const keluhan = rm.keluhan.toLowerCase();
+                
+                return nama.includes(searchTerm) || 
+                       noRM.includes(searchTerm) || 
+                       tglLahir.includes(searchTerm) ||
+                       nik.includes(searchTerm) ||
+                       diagnosis.includes(searchTerm) ||
+                       keluhan.includes(searchTerm);
+            });
+            
+            if (filteredRM.length === 0) {
+                searchRMResultsTable.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <div class="empty-state-icon">🔍</div>
+                            <div>Tidak ada rekam medis yang ditemukan</div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                searchRMResultsTable.innerHTML = filteredRM.map(rm => {
+                    const pasien = dataPasien.find(p => p.noRM === rm.noRM);
+                    return `
+                        <tr>
+                            <td>${new Date(rm.tglKunjungan).toLocaleString('id-ID')}</td>
+                            <td>${rm.noRM}</td>
+                            <td>${pasien ? pasien.nama : '-'}</td>
+                            <td>${rm.keluhan}</td>
+                            <td>${rm.diagnosis}</td>
+                            <td>
+                                <button class="btn-success" onclick="viewDetailRM('${rm.id}')">👁️ Detail</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            
+            searchRMResults.style.display = 'block';
+        }
+
+        // View Detail RM
+        function viewDetailRM(id) {
+            const rm = dataRM.find(r => r.id === id);
+            const pasien = dataPasien.find(p => p.noRM === rm.noRM);
+            
+            const content = document.getElementById('detailRMContent');
+            content.innerHTML = `
+                <div class="info-box">
+                    <h4>👤 Informasi Pasien</h4>
+                    <p><strong>No RM:</strong> ${pasien.noRM}</p>
+                    <p><strong>Nama:</strong> ${pasien.nama}</p>
+                    <p><strong>Umur:</strong> ${calculateAge(pasien.tglLahir)} tahun</p>
+                    <p><strong>Jenis Kelamin:</strong> ${pasien.jenisKelamin}</p>
+                </div>
+                
+                <h4>📅 Tanggal Kunjungan</h4>
+                <p>${new Date(rm.tglKunjungan).toLocaleString('id-ID')}</p>
+                
+                <h4>🩺 Keluhan Utama</h4>
+                <p>${rm.keluhan}</p>
+                
+                <h4>📋 Anamnesis</h4>
+                <p>${rm.anamnesis}</p>
+                
+                <h4>🩺 Tanda Vital</h4>
+                <p><strong>Tekanan Darah:</strong> ${rm.tekananDarah || '-'}</p>
+                <p><strong>Suhu:</strong> ${rm.suhu || '-'}</p>
+                <p><strong>Nadi:</strong> ${rm.nadi || '-'}</p>
+                <p><strong>Pernapasan:</strong> ${rm.pernapasan || '-'}</p>
+                
+                ${rm.pemeriksaanFisik ? `<h4>🔍 Pemeriksaan Fisik</h4><p>${rm.pemeriksaanFisik}</p>` : ''}
+                
+                <h4>💊 Diagnosis</h4>
+                <p>${rm.diagnosis}</p>
+                
+                <h4>⚕️ Tindakan/Terapi</h4>
+                <p>${rm.tindakan}</p>
+                
+                ${rm.resepObat ? `<h4>💊 Resep Obat</h4><p>${rm.resepObat}</p>` : ''}
+                ${rm.catatan ? `<h4>📝 Catatan</h4><p>${rm.catatan}</p>` : ''}
+                
+                <p style="margin-top: 20px;"><strong>Petugas:</strong> ${rm.petugas}</p>
+                
+                ${rm.followups && rm.followups.length > 0 ? `
+                    <h4 style="margin-top: 20px;">📋 Follow-up Records</h4>
+                    ${rm.followups.map((f, i) => `
+                        <div class="info-box" style="margin-top: 10px;">
+                            <p><strong>Follow-up ${i + 1} - ${new Date(f.tanggal).toLocaleString('id-ID')}</strong></p>
+                            <p><strong>Diagnosis:</strong> ${f.diagnosis}</p>
+                            <p><strong>Tindakan:</strong> ${f.tindakan}</p>
+                            ${f.catatan ? `<p><strong>Catatan:</strong> ${f.catatan}</p>` : ''}
+                            <p><strong>Petugas:</strong> ${f.petugas}</p>
+                        </div>
+                    `).join('')}
+                ` : ''}
+            `;
+            
+            document.getElementById('modalDetailRM').classList.add('active');
+        }
+
+        // Add Follow-up
+        function addFollowup(id) {
+            const rm = dataRM.find(r => r.id === id);
+            
+            // Check if current user is the one who created this record
+            if (rm.petugasUsername !== currentUser.username) {
+                alert('Anda hanya dapat menambahkan follow-up untuk rekam medis yang Anda buat sendiri!');
+                return;
+            }
+            
+            document.getElementById('followupRMId').value = id;
+            document.getElementById('followupForm').reset();
+            document.getElementById('modalFollowup').classList.add('active');
+        }
+
+        // Submit Follow-up
+        document.getElementById('followupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const id = document.getElementById('followupRMId').value;
+            const rm = dataRM.find(r => r.id === id);
+            
+            if (!rm.followups) rm.followups = [];
+            
+            rm.followups.push({
+                tanggal: new Date().toISOString(),
+                diagnosis: document.getElementById('followupDiagnosis').value,
+                tindakan: document.getElementById('followupTindakan').value,
+                catatan: document.getElementById('followupCatatan').value,
+                petugas: currentUser.name
+            });
+            
+            saveData();
+            alert('Follow-up berhasil ditambahkan!');
+            closeModal('modalFollowup');
+        });
+
+        // Close Modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Load Resume Pasien
+        function loadResumePasien() {
+            const noRM = document.getElementById('resumePasien').value;
+            const resumeContent = document.getElementById('resumeContent');
+            
+            if (!noRM) {
+                resumeContent.style.display = 'none';
+                return;
+            }
+            
+            const pasien = dataPasien.find(p => p.noRM === noRM);
+            const rmPasien = dataRM.filter(r => r.noRM === noRM);
+            
+            // Update statistik
+            document.getElementById('resumeTotalKunjungan').textContent = rmPasien.length;
+            
+            if (rmPasien.length > 0) {
+                const lastVisit = new Date(rmPasien[rmPasien.length - 1].tglKunjungan);
+                document.getElementById('resumeKunjunganTerakhir').textContent = lastVisit.toLocaleDateString('id-ID');
+            }
+            
+            // Update info pasien
+            document.getElementById('resumeInfoPasien').innerHTML = `
+                <p><strong>No RM:</strong> ${pasien.noRM}</p>
+                <p><strong>Nama Lengkap:</strong> ${pasien.nama}</p>
+                <p><strong>Tanggal Lahir:</strong> ${new Date(pasien.tglLahir).toLocaleDateString('id-ID')}</p>
+                <p><strong>Umur:</strong> ${calculateAge(pasien.tglLahir)} tahun</p>
+                <p><strong>Jenis Kelamin:</strong> ${pasien.jenisKelamin}</p>
+                <p><strong>Golongan Darah:</strong> ${pasien.golDarah || '-'}</p>
+            `;
+            
+            // Load table
+            const tbody = document.getElementById('resumeRMTable');
+            if (rmPasien.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <div>Belum ada riwayat rekam medis</div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = rmPasien.map(rm => `
+                    <tr>
+                        <td>${new Date(rm.tglKunjungan).toLocaleString('id-ID')}</td>
+                        <td>${rm.keluhan}</td>
+                        <td>${rm.diagnosis}</td>
+                        <td>${rm.tindakan}</td>
+                        <td>
+                            <button class="btn-success" onclick="viewDetailRM('${rm.id}')">👁️ Detail</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+            
+            resumeContent.style.display = 'block';
+        }
+
+        // Update Dashboard based on role
+        function updateDashboard() {
+            const permissions = rolePermissions[currentUser.role];
+            
+            if (currentUser.role === 'Dokter') {
+                // Update dokter-specific stats
+                const myRM = dataRM.filter(rm => rm.petugasUsername === currentUser.username);
+                document.getElementById('totalRMDokter').textContent = myRM.length;
+                
+                // RM hari ini
+                const today = new Date().toDateString();
+                const rmHariIni = myRM.filter(rm => {
+                    return new Date(rm.tglKunjungan).toDateString() === today;
+                }).length;
+                document.getElementById('rmDokterHariIni').textContent = rmHariIni;
+                
+                // RM bulan ini
+                const now = new Date();
+                const rmBulanIni = myRM.filter(rm => {
+                    const rmDate = new Date(rm.tglKunjungan);
+                    return rmDate.getMonth() === now.getMonth() && rmDate.getFullYear() === now.getFullYear();
+                }).length;
+                document.getElementById('rmDokterBulanIni').textContent = rmBulanIni;
+                
+                // Load aktivitas terakhir (only own records)
+                const tbody = document.getElementById('aktivitasTable');
+                const recentRM = myRM.slice(-5).reverse();
+                
+                if (recentRM.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                <div class="empty-state-icon">📭</div>
+                                <div>Belum ada aktivitas</div>
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    tbody.innerHTML = recentRM.map(rm => {
+                        const pasien = dataPasien.find(p => p.noRM === rm.noRM);
+                        return `
+                            <tr>
+                                <td>${new Date(rm.tglKunjungan).toLocaleDateString('id-ID')}</td>
+                                <td>${rm.noRM}</td>
+                                <td>${pasien ? pasien.nama : '-'}</td>
+                                <td>${rm.diagnosis}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            } else {
+                // Update general stats for Admin and PMIK
+                document.getElementById('totalPasien').textContent = dataPasien.length;
+                document.getElementById('totalRM').textContent = dataRM.length;
+                
+                // Kunjungan hari ini
+                const today = new Date().toDateString();
+                const kunjunganHariIni = dataRM.filter(rm => {
+                    return new Date(rm.tglKunjungan).toDateString() === today;
+                }).length;
+                document.getElementById('kunjunganHariIni').textContent = kunjunganHariIni;
+                
+                // Load aktivitas terakhir
+                const tbody = document.getElementById('aktivitasTable');
+                const recentRM = dataRM.slice(-5).reverse();
+                
+                if (recentRM.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                <div class="empty-state-icon">📭</div>
+                                <div>Belum ada aktivitas</div>
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    tbody.innerHTML = recentRM.map(rm => {
+                        const pasien = dataPasien.find(p => p.noRM === rm.noRM);
+                        return `
+                            <tr>
+                                <td>${new Date(rm.tglKunjungan).toLocaleDateString('id-ID')}</td>
+                                <td>${rm.noRM}</td>
+                                <td>${pasien ? pasien.nama : '-'}</td>
+                                <td>${rm.diagnosis}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+                
+                loadPasienTable();
+            }
+            
+            loadRMTable();
+        }
+
+        // Update Laporan dengan diagram
+        function updateLaporan() {
+            const permissions = rolePermissions[currentUser.role];
+            
+            if (!permissions.canViewLaporan) {
+                alert('Anda tidak memiliki akses ke menu laporan!');
+                return;
+            }
+            
+            // Total statistics
+            document.getElementById('laporanTotalPasien').textContent = dataPasien.length;
+            
+            const pasienL = dataPasien.filter(p => p.jenisKelamin === 'Laki-laki').length;
+            const pasienP = dataPasien.filter(p => p.jenisKelamin === 'Perempuan').length;
+            document.getElementById('laporanPasienL').textContent = pasienL;
+            document.getElementById('laporanPasienP').textContent = pasienP;
+            
+            document.getElementById('laporanTotalRM').textContent = dataRM.length;
+            
+            // RM bulan ini
+            const now = new Date();
+            const rmBulanIni = dataRM.filter(rm => {
+                const rmDate = new Date(rm.tglKunjungan);
+                return rmDate.getMonth() === now.getMonth() && rmDate.getFullYear() === now.getFullYear();
+            }).length;
+            document.getElementById('laporanRMBulanIni').textContent = rmBulanIni;
+            
+            // RM hari ini
+            const today = new Date().toDateString();
+            const rmHariIni = dataRM.filter(rm => {
+                return new Date(rm.tglKunjungan).toDateString() === today;
+            }).length;
+            document.getElementById('laporanRMHariIni').textContent = rmHariIni;
+            
+            // Chart Jenis Kelamin - Pie Chart Visual
+            const chartJK = document.getElementById('chartJenisKelamin');
+            const totalPasien = pasienL + pasienP;
+            const percentL = totalPasien > 0 ? ((pasienL / totalPasien) * 100).toFixed(1) : 0;
+            const percentP = totalPasien > 0 ? ((pasienP / totalPasien) * 100).toFixed(1) : 0;
+            
+            chartJK.innerHTML = `
+                <div class="pie-chart">
+                    <div class="pie-visual" style="background: conic-gradient(
+                        #1e3a8a 0% ${percentL}%,
+                        #ec4899 ${percentL}% 100%
+                    );"></div>
+                    <div class="pie-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #1e3a8a;"></div>
+                            <div>
+                                <div class="legend-text">👨 Laki-laki</div>
+                                <div class="legend-value">${pasienL} (${percentL}%)</div>
+                            </div>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ec4899;"></div>
+                            <div>
+                                <div class="legend-text">👩 Perempuan</div>
+                                <div class="legend-value">${pasienP} (${percentP}%)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Chart Kunjungan Bulanan - Bar Chart
+            const monthlyData = {};
+            const months = [];
+            
+            // Get last 6 months
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                const monthName = date.toLocaleDateString('id-ID', { month: 'short' });
+                months.push({ key: monthKey, name: monthName });
+                monthlyData[monthKey] = 0;
+            }
+            
+            // Count visits per month
+            dataRM.forEach(rm => {
+                const rmDate = new Date(rm.tglKunjungan);
+                const monthKey = `${rmDate.getFullYear()}-${String(rmDate.getMonth() + 1).padStart(2, '0')}`;
+                if (monthlyData.hasOwnProperty(monthKey)) {
+                    monthlyData[monthKey]++;
+                }
+            });
+            
+            const maxValue = Math.max(...Object.values(monthlyData), 1);
+            
+            const chartKunjungan = document.getElementById('chartKunjunganBulanan');
+            chartKunjungan.innerHTML = `
+                <div class="bar-chart">
+                    ${months.map(month => {
+                        const value = monthlyData[month.key];
+                        const height = (value / maxValue) * 100;
+                        return `
+                            <div class="bar-item">
+                                <div class="bar" style="height: ${height}%;">
+                                    <div class="bar-value">${value}</div>
+                                </div>
+                                <div class="bar-label">${month.name}</div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+            
+            // Top Diagnosis dengan persentase
+            const diagnosisCount = {};
+            dataRM.forEach(rm => {
+                diagnosisCount[rm.diagnosis] = (diagnosisCount[rm.diagnosis] || 0) + 1;
+            });
+            
+            const topDiagnosis = Object.entries(diagnosisCount)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+            
+            const totalRM = dataRM.length;
+            
+            const tbody = document.getElementById('topDiagnosisTable');
+            if (topDiagnosis.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <div class="empty-state-icon">📊</div>
+                            <div>Belum ada data</div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = topDiagnosis.map((d, i) => {
+                    const percentage = ((d[1] / totalRM) * 100).toFixed(1);
+                    return `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>${d[0]}</td>
+                            <td>${d[1]}</td>
+                            <td>${percentage}%</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Load Log Akses
+        function loadLogAkses() {
+            const permissions = rolePermissions[currentUser.role];
+            
+            if (!permissions.canViewLog) {
+                alert('Anda tidak memiliki akses ke menu log akses!');
+                return;
+            }
+            
+            // Update statistik
+            const today = new Date().toDateString();
+            const logHariIni = logAkses.filter(log => {
+                return new Date(log.waktu).toDateString() === today;
+            }).length;
+            document.getElementById('logAksesHariIni').textContent = logHariIni;
+            
+            // Login terakhir
+            if (logAkses.length > 0) {
+                const lastLog = logAkses[logAkses.length - 1];
+                document.getElementById('logLoginTerakhir').textContent = new Date(lastLog.waktu).toLocaleString('id-ID');
+            }
+            
+            // Load table - tampilkan 50 log terakhir
+            const tbody = document.getElementById('logAksesTable');
+            const recentLogs = logAkses.slice(-50).reverse();
+            
+            if (recentLogs.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <div>Belum ada log aktivitas</div>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = recentLogs.map(log => `
+                    <tr>
+                        <td>${new Date(log.waktu).toLocaleString('id-ID')}</td>
+                        <td>${log.pengguna}</td>
+                        <td>${log.role}</td>
+                        <td>${log.aktivitas}</td>
+                        <td>${log.keterangan}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Initial load
+        loadData();
+    </script>
+</body>
+</html>

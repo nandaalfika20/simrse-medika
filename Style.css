@@ -1,0 +1,154 @@
+/* =========================
+   THEME EMR - SOFT NAVY BLUE
+   ========================= */
+:root {
+  --navy: #0B1F3A;          /* biru tua */
+  --navy-2: #102A4C;        /* navy sedikit lebih terang */
+  --soft-blue: #DCEBFF;     /* biru muda soft */
+  --soft-blue-2: #EEF5FF;   /* biru muda background */
+  --accent: #3B82F6;        /* biru aksen */
+  --text: #0F172A;          /* warna teks utama */
+  --muted: #64748B;         /* teks sekunder */
+  --white: #ffffff;
+  --border: #D6E6FF;
+  --shadow: 0 10px 25px rgba(11, 31, 58, 0.12);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  background: linear-gradient(135deg, var(--soft-blue-2), #ffffff);
+  color: var(--text);
+  min-height: 100vh;
+}
+/* Header / Navbar */
+header, .navbar {
+  background: linear-gradient(90deg, var(--navy), var(--navy-2));
+  color: var(--white);
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  box-shadow: var(--shadow);
+}
+header h1, .navbar h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+/* Container utama */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+}
+/* Card */
+.card, section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.card h2, section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--navy);
+}
+/* Dashboard counter */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.stat-box {
+  background: linear-gradient(135deg, var(--soft-blue), #ffffff);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.stat-box p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.stat-box h3 {
+  color: var(--navy);
+  font-size: 28px;
+  font-weight: 800;
+}
+/* Form */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  outline: none;
+  font-size: 14px;
+  background: #ffffff;
+  transition: 0.2s ease;
+}
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+/* Button */
+button, .btn {
+  background: linear-gradient(90deg, var(--navy), var(--accent));
+  color: var(--white);
+  border: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+  box-shadow: 0 10px 20px rgba(59,130,246,0.18);
+}
+button:hover, .btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+button:active, .btn:active {
+  transform: translateY(0px);
+}
+/* Table laporan */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+thead {
+  background: linear-gradient(90deg, var(--navy), var(--navy-2));
+  color: var(--white);
+}
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 14px;
+}
+tbody tr:nth-child(even) {
+  background: #F7FBFF;
+}
+tbody tr:hover {
+  background: rgba(220, 235, 255, 0.7);
+}
+/* Text kecil */
+small, .muted {
+  color: var(--muted);
+}
